@@ -23,20 +23,22 @@ pipeline {
 
         stage('3. SonarQube Code Analysis') {
             steps {
-                withSonarQubeEnv('SonarQube') {
-                    echo "📊 Envoi des métriques vers SonarQube..."
-                    sh '''
-                    docker run --rm --network host \
-                      -e SONAR_HOST_URL="http://localhost:9000" \
-                      -e SONAR_TOKEN="$SONAR_AUTH_TOKEN" \
-                      -v "$(pwd):/usr/src" \
-                      sonarsource/sonar-scanner-cli \
-                      -Dsonar.projectKey=-jenkins-devsecops-trivy \
-                      -Dsonar.sources=.
-                    '''
-                }
-            }
-        }
+             withSonarQubeEnv('SonarQube') {
+                 echo "📊 Envoi des métriques vers SonarQube..."
+                 sh '''
+                 docker run --rm --network host \
+                   --volumes-from jenkins-devsecops \
+                   -w /var/jenkins_home/workspace/devsecops-pipeline \
+                   sonarsource/sonar-scanner-cli \
+                   -Dsonar.host.url="http://localhost:9000" \
+                   -Dsonar.login="$SONAR_AUTH_TOKEN" \
+                   -Dsonar.projectKey=jenkins-devsecops-trivy \
+                   -Dsonar.sources=.
+                 '''
+             }
+         }
+     }
+
 
         stage('4. Trivy Filesystem Scan') {
             steps {
