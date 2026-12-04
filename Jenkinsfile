@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = "ghcr.io/rapcodeurs/devsecops-jenkins-app"
+        IMAGE_NAME = "ghcr.io/rapcodeurs/jenkins-devsecops-trivy"
         IMAGE_TAG  = "v1.0.${BUILD_NUMBER}"
     }
 

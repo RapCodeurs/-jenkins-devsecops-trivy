@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: web
-        image: ghcr.io/rapcodeurs/devsecops-jenkins-app:latest
+        image: ghcr.io/rapcodeurs/jenkins-devsecops-trivy:latest
         ports:
         - containerPort: 80
 ---
