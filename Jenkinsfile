@@ -31,7 +31,7 @@ pipeline {
                       -e SONAR_TOKEN="$SONAR_AUTH_TOKEN" \
                       -v "$(pwd):/usr/src" \
                       sonarsource/sonar-scanner-cli \
-                      -Dsonar.projectKey=devsecops-jenkins-app \
+                      -Dsonar.projectKey=-jenkins-devsecops-trivy \
                       -Dsonar.sources=.
                     '''
                 }
