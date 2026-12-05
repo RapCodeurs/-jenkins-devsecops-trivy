@@ -86,7 +86,7 @@ pipeline {
 
                         git commit -m "chore(cd): update image tag to ${IMAGE_TAG} [skip ci]" || echo "Aucun changement"
 
-                        git push https://${GIT_USER}:${GIT_PASS}@github.com/RapCodeurs/jenkins-devsecops-trivy.git HEAD:main
+                        git push https://${GIT_USER}:${GIT_PASS}@github.com/RapCodeurs/-jenkins-devsecops-trivy.git HEAD:main
                     '''
                 }
             }
