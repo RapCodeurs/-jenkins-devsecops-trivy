@@ -66,20 +66,32 @@ pipeline {
             }
         }
 
+        
         stage('7. CD GitOps : Update K8s Manifest') {
             steps {
-                withCredentials([usernamePassword(credentialsId: 'github-creds', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_PASS')]) {
+                withCredentials([usernamePassword(
+                    credentialsId: 'github-creds',
+                    usernameVariable: 'GIT_USER',
+                    passwordVariable: 'GIT_PASS'
+                )]) {
                     sh '''
-                    git config user.email "jenkins@devsecops.local"
-                    git config user.name "Jenkins CI/CD"
-                    sed -i "s|image: ${IMAGE_NAME}:.*|image: ${IMAGE_NAME}:${IMAGE_TAG}|g" k8s/deployment.yaml
-                    git add k8s/deployment.yaml
-                    git commit -m "chore(cd): update image tag to ${IMAGE_TAG} [skip ci]" || echo "Aucun changement"
-                    git push https://${GIT_USER}:${GIT_PASS}@https://github.com HEAD:main
+                        set +x
+
+                        git config user.email "jenkins@devsecops.local"
+                        git config user.name "Jenkins CI/CD"
+
+                        sed -i "s|image: ${IMAGE_NAME}:.*|image: ${IMAGE_NAME}:${IMAGE_TAG}|g" k8s/deployment.yaml
+
+                        git add k8s/deployment.yaml
+
+                        git commit -m "chore(cd): update image tag to ${IMAGE_TAG} [skip ci]" || echo "Aucun changement"
+
+                        git push https://${GIT_USER}:${GIT_PASS}@github.com/RapCodeurs/jenkins-devsecops-trivy.git HEAD:main
                     '''
                 }
             }
         }
+
     }
 
     post {
